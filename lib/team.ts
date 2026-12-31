@@ -11,7 +11,7 @@ export type TeamMember = {
 export const teamMembers: TeamMember[] = [
   {
     name: 'Prerana Iyengar',
-    role: 'Founder',
+    role: 'Founder & CEO',
     bio: 'Works across technology education, data analytics, artificial intelligence and practical skill development, with a focus on helping learners connect technical knowledge with real-world applications.',
     photo: '/images/team-prerana.png',
     photoPosition: 'object-[center_22%]',
