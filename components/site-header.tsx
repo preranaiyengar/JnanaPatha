@@ -88,7 +88,7 @@ export function SiteHeader() {
             />
             <span className="flex flex-col leading-none">
               <span className="font-serif text-[1.5rem] font-medium tracking-tight text-primary">
-                Jnana Patha
+                JnanaPatha
               </span>
               <span className="mt-1.5 hidden text-[0.6rem] font-medium uppercase tracking-[0.24em] text-muted-foreground sm:block">
                 Education &amp; Skill Development
