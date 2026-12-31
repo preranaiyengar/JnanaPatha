@@ -1,3 +1,4 @@
+
 import Image from 'next/image'
 import Link from 'next/link'
 import { siteConfig } from '@/lib/site'
@@ -5,7 +6,6 @@ import { siteConfig } from '@/lib/site'
 const exploreLinks = [
   { label: 'Home', href: '/' },
   { label: 'About Jnana Patha', href: '/about' },
-  { label: 'Our Team', href: '/team' },
   { label: 'Institutional Collaboration', href: '/collaborate' },
 ]
 
