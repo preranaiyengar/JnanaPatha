@@ -18,14 +18,35 @@ const programLinks = [
 
 const connectLinks = [
   { label: 'Contact Us', href: '/contact' },
-  { label: 'Technology Enquiries', href: '/contact?type=Technology%20Training' },
-  { label: 'Academic Enquiries', href: '/contact?type=Academic%20Programs' },
+  {
+    label: 'Technology Enquiries',
+    href: '/contact?type=Technology%20Training',
+  },
+  {
+    label: 'Academic Enquiries',
+    href: '/contact?type=Academic%20Programs',
+  },
   { label: 'Workshop Enquiries', href: '/contact?type=Workshops' },
 ]
 
-const socialPlaceholders = ['Instagram', 'YouTube', 'LinkedIn']
+const socialLinks = [
+  {
+    name: 'Instagram',
+    href: 'https://www.instagram.com/_jnanapatha_/',
+  },
+  {
+    name: 'LinkedIn',
+    href: 'https://www.linkedin.com/company/144125789/admin/dashboard/',
+  },
+]
 
-function FooterLink({ href, label }: { href: string; label: string }) {
+function FooterLink({
+  href,
+  label,
+}: {
+  href: string
+  label: string
+}) {
   return (
     <li>
       <Link
@@ -45,8 +66,14 @@ export function SiteFooter() {
     <footer className="border-t border-primary-foreground/15 bg-primary text-primary-foreground">
       <div className="mx-auto max-w-7xl px-5 py-16 sm:px-8 sm:py-20">
         <div className="grid gap-12 lg:grid-cols-[1.4fr_1fr_1fr_1fr]">
+
+          {/* Brand and Social Channels */}
           <div className="max-w-sm">
-            <Link href="/" className="inline-flex items-center gap-3" aria-label="Jnana Patha — home">
+            <Link
+              href="/"
+              className="inline-flex items-center gap-3"
+              aria-label="Jnana Patha — home"
+            >
               <span className="flex h-12 w-12 items-center justify-center rounded-sm bg-background p-2">
                 <Image
                   src="/images/logo.png"
@@ -56,44 +83,54 @@ export function SiteFooter() {
                   className="h-full w-full object-contain"
                 />
               </span>
+
               <span className="flex flex-col leading-none">
                 <span className="font-serif text-2xl font-medium tracking-tight text-primary-foreground">
                   Jnana Patha
                 </span>
                 <span className="mt-1.5 text-[0.6rem] font-medium uppercase tracking-[0.24em] text-primary-foreground/60">
-                  Education &amp; Skill Development
+                  Education & Skill Development
                 </span>
               </span>
             </Link>
+
             <p className="mt-6 text-sm leading-relaxed text-primary-foreground/70">
-              An education and skill-development initiative empowering learners through technology,
-              practical learning, academic preparation, and industry-oriented experiences.
+              An education and skill-development initiative empowering learners
+              through technology, practical learning, academic preparation,
+              and industry-oriented experiences.
             </p>
+
             <div className="mt-8">
               <p className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-primary-foreground/80">
                 Social channels
               </p>
+
               <ul className="mt-3 flex flex-wrap gap-2">
-                {socialPlaceholders.map((name) => (
-                  <li
-                    key={name}
-                    className="inline-flex items-center rounded-full border border-primary-foreground/25 px-3 py-1 text-xs text-primary-foreground/70"
-                  >
-                    {name}
-                    <span className="sr-only"> (coming soon)</span>
-                    <span className="ml-1.5 text-primary-foreground/45" aria-hidden="true">
-                      soon
-                    </span>
+                {socialLinks.map((link) => (
+                  <li key={link.name}>
+                    <a
+                      href={link.href}
+                      target="_blank"
+                      rel="noopener noreferrer"
+                      className="inline-flex items-center rounded-full border border-primary-foreground/25 px-3 py-1 text-xs text-primary-foreground/70 transition-colors hover:border-primary-foreground/60 hover:text-primary-foreground"
+                    >
+                      {link.name}
+                      <span className="ml-1.5" aria-hidden="true">
+                        ↗
+                      </span>
+                    </a>
                   </li>
                 ))}
               </ul>
             </div>
           </div>
 
+          {/* Explore */}
           <nav aria-label="Explore">
             <h2 className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-primary-foreground/80">
               Explore
             </h2>
+
             <ul className="mt-5 flex flex-col gap-3">
               {exploreLinks.map((link) => (
                 <FooterLink key={link.href} {...link} />
@@ -101,10 +138,12 @@ export function SiteFooter() {
             </ul>
           </nav>
 
+          {/* Programs */}
           <nav aria-label="Programs">
             <h2 className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-primary-foreground/80">
               Programs
             </h2>
+
             <ul className="mt-5 flex flex-col gap-3">
               {programLinks.map((link) => (
                 <FooterLink key={link.href} {...link} />
@@ -112,15 +151,18 @@ export function SiteFooter() {
             </ul>
           </nav>
 
+          {/* Connect */}
           <nav aria-label="Connect">
             <h2 className="text-[0.68rem] font-medium uppercase tracking-[0.22em] text-primary-foreground/80">
               Connect
             </h2>
+
             <ul className="mt-5 flex flex-col gap-3">
               {connectLinks.map((link) => (
                 <FooterLink key={link.href} {...link} />
               ))}
             </ul>
+
             <p className="mt-6 text-sm leading-relaxed text-primary-foreground/70">
               Write to us at{' '}
               <a
@@ -133,6 +175,7 @@ export function SiteFooter() {
           </nav>
         </div>
 
+        {/* Copyright */}
         <div className="mt-14 flex flex-col gap-3 border-t border-primary-foreground/20 pt-6 text-xs text-primary-foreground/60 sm:flex-row sm:items-center sm:justify-between">
           <p>© {year} Jnana Patha. All rights reserved.</p>
           <p>Bridging Knowledge and Possibility.</p>
